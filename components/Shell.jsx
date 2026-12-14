@@ -2,8 +2,9 @@ import { Young_Serif, Figtree } from "next/font/google";
 import Header from "./Header";
 import Footer from "./Footer";
 import Effects from "./Effects";
+import FloatButtons from "./FloatButtons";
 import { TransitionDone } from "./TLink";
-import { site, copy, waLink, telLink, salonJsonLd } from "@/lib/site";
+import { site, copy, waLink, salonJsonLd } from "@/lib/site";
 import "@/app/globals.css";
 
 const display = Young_Serif({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
@@ -28,15 +29,12 @@ export default function Shell({ lang, children }) {
       </head>
       <body>
         <div className="splash-card" aria-hidden="true">
-          <span>{site.brand.short}</span>
+          <img className="splash-card__logo" src={site.brand.logo.light} width={site.brand.logo.w} height={site.brand.logo.h} alt="" />
         </div>
         <Header lang={lang} />
-        <main id="main">{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer lang={lang} />
-        <nav className="dock" aria-label={t.cta.book}>
-          <a className="btn btn--primary" href={waLink(lang)} target="_blank" rel="noopener">WhatsApp</a>
-          <a className="btn btn--quiet" href={telLink()}>{t.cta.call}</a>
-        </nav>
+        <FloatButtons waHref={waLink(lang)} waLabel={t.footer.whatsapp} topLabel={t.footer.top} />
         <Effects />
         <TransitionDone />
       </body>

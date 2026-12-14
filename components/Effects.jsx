@@ -18,8 +18,10 @@ export default function Effects() {
     const root = document.documentElement;
     if (!root.classList.contains("splash")) return;
     try { sessionStorage.setItem("splashSeen", "1"); } catch {}
-    const out = setTimeout(() => root.classList.add("splash-out"), 900);
-    const done = setTimeout(() => root.classList.remove("splash", "splash-out"), 1500);
+    // Curtain lifts at 1.35s; the class stays until the hero has finished
+    // its delayed entrance, so removing it never shifts a running animation.
+    const out = setTimeout(() => root.classList.add("splash-out"), 1350);
+    const done = setTimeout(() => root.classList.remove("splash", "splash-out"), 3600);
     return () => { clearTimeout(out); clearTimeout(done); };
   }, []);
 

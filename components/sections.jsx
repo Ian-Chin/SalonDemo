@@ -1,9 +1,10 @@
 import Photo from "./Photo";
 import TLink from "./TLink";
 import LoopVideo from "./LoopVideo";
+import HeroVideos from "./HeroVideos";
 import Carousel from "./Carousel";
 import OpenStatus, { TodayMarker } from "./OpenStatus";
-import { site, copy, tx, pageHref, waLink, telLink, serviceById, fmtTime, WEEK } from "@/lib/site";
+import { site, copy, tx, fill, pageHref, waLink, telLink, serviceById, fmtTime, WEEK, faqItems, faqJsonLd } from "@/lib/site";
 
 const Arrow = () => (
   <svg className="arrow-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
@@ -11,15 +12,15 @@ const Arrow = () => (
   </svg>
 );
 
-/* ---------- Home hero: video, with the pitch on a green panel ---------- */
+/* ---------- Home hero: rotating video under a green gradient ---------- */
 export function Hero({ lang }) {
   const t = copy(lang);
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero__media">
-        <LoopVideo src={site.media.heroVideo} poster={site.media.heroPoster} lang={lang} drift="0.12" />
+        <HeroVideos slides={site.media.heroSlides} />
       </div>
-      <div className="hero__panel">
+      <div className="hero__panel wrap">
         <h1 id="hero-title" className="hero__title">{t.hero.title}</h1>
         <p className="hero__sub">{t.hero.sub}</p>
         <p className="hero__actions">
@@ -149,12 +150,34 @@ export function Prices({ lang, ids, full = false, headingLevel = 2 }) {
 
 /* ---------- Booking steps (real sequence, so an ordered list) ---------- */
 export function Steps({ lang }) {
-  const t = copy(lang).prices;
+  const t = copy(lang);
+  const p = t.prices;
+  const message = fill(tx(site.whatsappText, lang), {
+    brand: site.brand.name,
+    service: tx(site.whatsappGeneric, lang),
+  });
   return (
     <section className="steps wrap" aria-labelledby="steps-title">
-      <h2 id="steps-title" className="h3">{t.how}</h2>
-      <ol>
-        {t.steps.map((s) => <li key={s}>{s}</li>)}
+      <div className="steps__head">
+        <h2 id="steps-title" className="h2">{p.how}</h2>
+        <p>
+          <a className="btn btn--primary" href={waLink(lang)} target="_blank" rel="noopener">{t.cta.book}</a>
+        </p>
+      </div>
+      <ol className="steps__list" role="list">
+        {p.steps.map((s, i) => (
+          <li key={s} className="step">
+            <span className="step__n">{i + 1}</span>
+            <div className="step__body">
+              <p className="step__text">{s}</p>
+              {i === 1 && (
+                <p className="step__msg">
+                  {message}<span className="step__slot">{p.slot}</span>
+                </p>
+              )}
+            </div>
+          </li>
+        ))}
       </ol>
     </section>
   );
@@ -167,7 +190,7 @@ export function Feature({ lang }) {
   return (
     <section className="feature wrap" aria-labelledby="feature-title">
       <div className="feature__media">
-        <LoopVideo src={site.media.featureVideo} poster={site.media.featurePoster} lang={lang} className="loop--arch" />
+        <LoopVideo src={site.media.featureVideo} poster={site.media.featurePoster} className="loop--arch" />
       </div>
       <div className="feature__text">
         <h2 id="feature-title" className="h2">{t.feature.title}</h2>
@@ -183,22 +206,48 @@ export function Feature({ lang }) {
   );
 }
 
-/* ---------- Service photo pair for the services page ---------- */
-export function ServicePhotos({ lang }) {
-  const pick = ["mens-cut", "bridal", "treatment"].map(serviceById);
+/* ---------- Service write-ups for the services page ---------- */
+export function ServiceDetails({ lang }) {
+  const t = copy(lang);
+  const d = t.details;
   return (
-    <section className="svc-photos wrap" aria-label={copy(lang).nav.gallery}>
-      {pick.map((s, i) => (
-        <figure key={s.id} className={`svc-photo svc-photo--${i}`} data-reveal>
-          <Photo name={s.image} alt={tx(s.name, lang)} sizes="(min-width: 900px) 33vw, 100vw" />
-          <figcaption>{tx(s.name, lang)}</figcaption>
-        </figure>
+    <section className="details wrap" aria-labelledby="details-title">
+      <div className="details__head">
+        <h2 id="details-title" className="h2">{d.title}</h2>
+        <p>{d.lead}</p>
+      </div>
+      {site.services.map((s) => (
+        <article key={s.id} id={s.id} className="detail" aria-labelledby={`${s.id}-title`}>
+          <figure className="detail__media" data-reveal>
+            <Photo name={s.image} alt={tx(s.name, lang)} sizes="(min-width: 900px) 38vw, 100vw" />
+          </figure>
+          <div className="detail__text">
+            <h3 id={`${s.id}-title`} className="h3">{tx(s.name, lang)}</h3>
+            {(s.about?.[lang] || s.about?.en || []).map((para, i) => <p key={i}>{para}</p>)}
+            {s.suits && (
+              <p className="detail__suits"><strong>{d.suits}:</strong> {tx(s.suits, lang)}</p>
+            )}
+            <dl className="detail__prices">
+              {site.levels.filter((l) => s.prices[l.id]).map((l) => (
+                <div key={l.id}>
+                  <dt>{tx(l.label, lang)}</dt>
+                  <dd>{tx(s.prices[l.id], lang)}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>
+              <a className="link" href={waLink(lang, tx(s.name, lang))} target="_blank" rel="noopener">
+                {d.book}<span className="sr">: {tx(s.name, lang)}</span> <Arrow />
+              </a>
+            </p>
+          </div>
+        </article>
       ))}
     </section>
   );
 }
 
-/* ---------- Gallery carousel ---------- */
+/* ---------- Gallery: staggered, captioned strip ---------- */
 export function GallerySection({ lang, showTitle = true }) {
   const t = copy(lang);
   return (
@@ -209,9 +258,7 @@ export function GallerySection({ lang, showTitle = true }) {
           {t.cta.instagram} {site.socials.instagramHandle} <Arrow />
         </a>
       </div>
-      <div className="wrap">
-        <Carousel lang={lang} />
-      </div>
+      <Carousel lang={lang} />
     </section>
   );
 }
@@ -278,6 +325,37 @@ export function Reviews({ lang }) {
           </li>
         ))}
       </ul>
+    </section>
+  );
+}
+
+/* ---------- FAQ: plain question-and-answer text, mirrored in FAQPage schema ---------- */
+export function Faq({ lang, limit, more = false }) {
+  const t = copy(lang);
+  const items = faqItems(lang, limit);
+  if (!items.length) return null;
+  return (
+    <section className="faq wrap" aria-labelledby="faq-title">
+      <div className="faq__head">
+        <h2 id="faq-title" className="h2">{t.faq.title}</h2>
+        {more && (
+          <p><TLink className="link" href={pageHref(lang, "services") + "#faq-title"}>{t.faq.more} <Arrow /></TLink></p>
+        )}
+      </div>
+      <div className="faq__list">
+        {items.map((f, i) => (
+          <details key={i} className="qa" open={i === 0}>
+            <summary>
+              <h3 className="qa__q">{f.q}</h3>
+              <span className="qa__icon" aria-hidden="true" />
+            </summary>
+            <p className="qa__a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      {!more && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(items)) }} />
+      )}
     </section>
   );
 }
