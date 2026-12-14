@@ -56,10 +56,13 @@ const site = {
   splash: true, // once per browser session
 
   media: {
-    // Hero clips cross-fade in this order. Add more { src, poster } pairs freely.
+    // Hero slides cross-fade in this order: { image } for a photo, { src, poster } for a clip.
+    // A photo can add fit: "contain" plus a bg (CSS colour or gradient) to avoid a heavy crop.
     heroSlides: [
+      { image: "/media/hero-photo-8485329.webp" },
+      // Tight crop: shown whole on wide screens, the grey backdrop filling the left.
+      { image: "/media/hero-photo-8422336.webp", fit: "contain", bg: "linear-gradient(rgb(148 147 141), rgb(162 162 159) 25%)" },
       { src: "/media/hero-1.mp4", poster: "/media/hero-1-poster.webp" },
-      { src: "/media/hero-2.mp4", poster: "/media/hero-2-poster.webp" },
     ],
     featureVideo: "/media/colour-comb.mp4",
     featurePoster: "/media/colour-comb-poster.webp",

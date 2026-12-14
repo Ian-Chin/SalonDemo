@@ -5,7 +5,9 @@ All media is free to use under the [Pexels License](https://www.pexels.com/licen
 | File in `/public/media` | Source |
 |---|---|
 | hero-1.mp4 | https://www.pexels.com/video/29575893/ |
-| hero-2.mp4 | https://www.pexels.com/video/29586204/ |
+| hero-2.mp4 (unused) | https://www.pexels.com/video/29586204/ |
+| hero-photo-8422336.webp | https://www.pexels.com/photo/8422336/ |
+| hero-photo-8485329.webp | https://www.pexels.com/photo/8485329/ |
 | hero-cut.mp4 (unused) | https://www.pexels.com/video/29256985/ |
 | colour-comb.mp4 | https://www.pexels.com/video/6501913/ |
 | hero-colour | https://www.pexels.com/photo/7752412/ |

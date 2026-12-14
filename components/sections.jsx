@@ -12,7 +12,7 @@ const Arrow = () => (
   </svg>
 );
 
-/* ---------- Home hero: rotating video under a green gradient ---------- */
+/* ---------- Home hero: full-screen rotating video, oversized headline ---------- */
 export function Hero({ lang }) {
   const t = copy(lang);
   return (
@@ -20,16 +20,12 @@ export function Hero({ lang }) {
       <div className="hero__media">
         <HeroVideos slides={site.media.heroSlides} />
       </div>
-      <div className="hero__panel wrap">
+      <div className="hero__inner wrap">
         <h1 id="hero-title" className="hero__title">{t.hero.title}</h1>
-        <p className="hero__sub">{t.hero.sub}</p>
-        <p className="hero__actions">
-          <a className="btn btn--paper" href={waLink(lang)} target="_blank" rel="noopener">{t.cta.book}</a>
-          <a className="hero__call" href={telLink()}>
-            {t.cta.orCall} {site.contact.phoneDisplay}
-          </a>
-        </p>
-        <p className="hero__rating">{tx(site.rating, lang)}</p>
+        <div className="hero__foot">
+          <a className="btn btn--paper" href={waLink(lang)} target="_blank" rel="noopener">{t.cta.book} <Arrow /></a>
+          <p className="hero__rating">{tx(site.rating, lang)}</p>
+        </div>
       </div>
     </section>
   );

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 const HOLD = 7000; // ms each clip stays on screen
 
 /**
- * Stack of muted clips that cross-fade in turn. Only the visible clip plays,
+ * Stack of photos and muted clips that cross-fade in turn. Only the visible clip plays,
  * nothing plays off-screen, and reduced motion keeps the first poster still.
  */
 export default function HeroVideos({ slides }) {
@@ -26,7 +26,7 @@ export default function HeroVideos({ slides }) {
   // Play the active clip, rest the others.
   useEffect(() => {
     refs.current.forEach((v, i) => {
-      if (!v) return;
+      if (!v || v.tagName !== "VIDEO") return;
       if (running && i === active) v.play().catch(() => {});
       else v.pause();
     });
@@ -38,28 +38,51 @@ export default function HeroVideos({ slides }) {
     const id = setTimeout(() => {
       const next = (active + 1) % slides.length;
       const v = refs.current[next];
-      if (v) v.currentTime = 0;
+      if (v && v.tagName === "VIDEO") v.currentTime = 0;
       setActive(next);
     }, HOLD);
     return () => clearTimeout(id);
   }, [active, running, slides.length]);
 
   return (
-    <div className="hero__videos" data-drift="0.12" aria-hidden="true">
-      {slides.map((s, i) => (
-        <video
-          key={s.src}
-          ref={(el) => (refs.current[i] = el)}
-          className="hero__video"
-          data-on={i === active ? "" : undefined}
-          src={s.src}
-          poster={s.poster}
-          muted
-          loop
-          playsInline
-          preload={i === 0 ? "auto" : "metadata"}
-        />
-      ))}
-    </div>
+    <>
+      <div className="hero__videos" data-drift="0.12" aria-hidden="true">
+        {slides.map((s, i) => s.image ? (
+          <img
+            key={s.image}
+            ref={(el) => (refs.current[i] = el)}
+            className="hero__video hero__photo"
+            data-on={i === active ? "" : undefined}
+            data-fit={s.fit}
+            style={s.bg ? { "--slide-bg": s.bg } : undefined}
+            src={s.image}
+            alt=""
+            fetchPriority={i === 0 ? "high" : undefined}
+            loading={i === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        ) : (
+          <video
+            key={s.src}
+            ref={(el) => (refs.current[i] = el)}
+            className="hero__video"
+            data-on={i === active ? "" : undefined}
+            src={s.src}
+            poster={s.poster}
+            muted
+            loop
+            playsInline
+            preload={i === 0 ? "auto" : "metadata"}
+          />
+        ))}
+      </div>
+      {slides.length > 1 && (
+        <div className="hero__progress" data-running={running || undefined} style={{ "--hold": `${HOLD}ms` }} aria-hidden="true">
+          {slides.map((s, i) => (
+            <span key={s.src || s.image} data-on={i === active ? "" : undefined} />
+          ))}
+        </div>
+      )}
+    </>
   );
 }

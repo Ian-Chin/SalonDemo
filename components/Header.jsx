@@ -57,6 +57,8 @@ export default function Header({ lang }) {
   const norm = (p) => (p.endsWith("/") ? p : p + "/");
   const pathOf = (id) => href(lang, PAGES.find((p) => p.id === id).path);
   const isCurrent = (id) => norm(pathname) === pathOf(id);
+  // Home opens on the hero video: the bar stays clear until the page scrolls.
+  const over = norm(pathname) === href(lang, "/") && !scrolled;
 
   const link = (id, cls) => (
     <TLink key={id} className={cls} href={pathOf(id)} aria-current={isCurrent(id) ? "page" : undefined}>
@@ -66,20 +68,7 @@ export default function Header({ lang }) {
 
   return (
     <>
-      <div className="topbar" role="region" aria-label={site.brand.name}>
-        <div className="topbar__inner wrap">
-          <div className="topbar__start">
-            <OpenStatus lang={lang} />
-            <span className="topbar__area">{site.brand.area}</span>
-          </div>
-          <div className="topbar__end">
-            <a href={telLink()}>{site.contact.phoneDisplay}</a>
-            <a href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a>
-          </div>
-        </div>
-      </div>
-
-      <header className="hdr" data-scrolled={scrolled || undefined}>
+      <header className="hdr" data-scrolled={scrolled || undefined} data-over={over || undefined}>
         <a className="skip" href="#main">{t.nav.skip}</a>
         <div className="hdr__bar wrap">
           <button
@@ -98,7 +87,8 @@ export default function Header({ lang }) {
           </nav>
 
           <TLink className="hdr__logo" href={href(lang, "/")} aria-label={`${site.brand.name}, ${t.nav.home}`}>
-            <Logo />
+            <Logo className="hdr__logo-dark" />
+            <Logo className="hdr__logo-light" variant="light" />
           </TLink>
 
           <div className="hdr__end">

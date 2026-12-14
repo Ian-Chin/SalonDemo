@@ -7,9 +7,32 @@ import { useEffect } from "react";
  * Site-wide motion, kept deliberately small:
  * - splash: wordmark card, once per session (class set by inline head script)
  * - [data-reveal]: photos unveil once when they enter the viewport
+ * - [data-rise]: text blocks and cards lift in, staggered, as they scroll into view
  * - [data-drift]: a few media layers drift against the scroll
  * Everything is skipped for prefers-reduced-motion.
  */
+// Blocks that lift in on scroll. Tagged here so section markup stays clean.
+const RISE = [
+  ".phead__title", ".phead__sub", "main h2:not(.sr)", "main .h2", ".short", ".story__text > *",
+  ".feature__text > *", ".step", ".detail__text > *", ".qa", ".person", ".values > *",
+  ".reviews blockquote", ".closing__line", ".closing__actions", ".prices__head > *",
+  ".ptable tbody tr", ".visit__info > *", ".carousel__bar", ".ftr__line",
+].join(",");
+
+function tagRise() {
+  const vh = window.innerHeight;
+  for (const el of document.querySelectorAll(RISE)) {
+    if (el.hasAttribute("data-rise") || el.closest(".hero") || el.parentElement.closest("[data-rise]")) continue;
+    // Stagger siblings, capped so long lists never wait.
+    let i = 0;
+    for (let p = el.previousElementSibling; p && i < 5; p = p.previousElementSibling) if (p.hasAttribute("data-rise")) i++;
+    el.style.setProperty("--rise-d", `${i * 80}ms`);
+    // Already on screen at load: show without animating, so nothing flashes.
+    if (el.getBoundingClientRect().top < vh * 0.92) el.classList.add("is-in");
+    el.setAttribute("data-rise", "");
+  }
+}
+
 export default function Effects() {
   const pathname = usePathname();
 
@@ -28,7 +51,8 @@ export default function Effects() {
   // Reveal + drift, re-bound on each route
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const reveals = Array.from(document.querySelectorAll("[data-reveal]:not(.is-in)"));
+    tagRise();
+    const reveals = Array.from(document.querySelectorAll("[data-reveal]:not(.is-in), [data-rise]:not(.is-in)"));
     if (reduce || !("IntersectionObserver" in window)) {
       reveals.forEach((el) => el.classList.add("is-in"));
       return;

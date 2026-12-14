@@ -11,8 +11,8 @@ export const WaIcon = ({ size = 26 }) => (
   </svg>
 );
 
-/** Bottom-right: back to top (after some scrolling) above a WhatsApp button. */
-export default function FloatButtons({ waHref, waLabel, topLabel }) {
+/** Bottom-right: back to top (after some scrolling), the demo chat, then WhatsApp. */
+export default function FloatButtons({ waHref, waLabel, topLabel, children }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -33,6 +33,7 @@ export default function FloatButtons({ waHref, waLabel, topLabel }) {
       <button type="button" className="fab__btn fab__top" data-show={show || undefined} onClick={toTop} aria-label={topLabel} tabIndex={show ? 0 : -1}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
       </button>
+      {children}
       <a className="fab__btn fab__wa" href={waHref} target="_blank" rel="noopener" aria-label={waLabel}>
         <WaIcon />
       </a>
