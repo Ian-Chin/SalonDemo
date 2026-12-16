@@ -3,12 +3,21 @@ import TLink from "./TLink";
 import LoopVideo from "./LoopVideo";
 import HeroVideos from "./HeroVideos";
 import Carousel from "./Carousel";
+import HeroRating from "./HeroRating";
+import Avatar from "./Avatar";
+import { AwardBadge } from "./Awards";
 import OpenStatus, { TodayMarker } from "./OpenStatus";
 import { site, copy, tx, fill, pageHref, waLink, telLink, serviceById, fmtTime, WEEK, faqItems, faqJsonLd } from "@/lib/site";
 
 const Arrow = () => (
   <svg className="arrow-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
     <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+  </svg>
+);
+
+const WaIcon = () => (
+  <svg className="wa-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
   </svg>
 );
 
@@ -24,9 +33,26 @@ export function Hero({ lang }) {
         <h1 id="hero-title" className="hero__title">{t.hero.title}</h1>
         <div className="hero__foot">
           <a className="btn btn--paper" href={waLink(lang)} target="_blank" rel="noopener">{t.cta.book} <Arrow /></a>
-          <p className="hero__rating">{tx(site.rating, lang)}</p>
+          <HeroRating text={tx(site.rating, lang)} names={site.reviews.map((r) => r.by)} />
         </div>
       </div>
+      {site.brands?.length > 0 && (
+        <div className="hero__brands" aria-label={t.hero.brands}>
+          <p className="hero__brands-label">{t.hero.brands}</p>
+          <div className="hero__brands-track">
+            {/* Second copy only feeds the mobile loop; hidden from assistive tech. */}
+            {[false, true].map((dupe) => (
+              <ul key={String(dupe)} role="list" className="hero__brands-list" aria-hidden={dupe || undefined}>
+                {site.brands.map((b) => (
+                  <li key={b.name} className="brand" data-style={b.style}>
+                    {b.logo ? <img src={b.logo} alt={dupe ? "" : b.name} height="28" /> : b.name}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -79,6 +105,13 @@ export function Story({ lang, link = true, headingLevel = 2 }) {
         </p>
         <p>{t.story.p1}</p>
         <p>{t.story.p2}</p>
+        {site.storyAwards?.length > 0 && (
+          <p className="story__awards">
+            {site.storyAwards.map((id) => site.awards.find((a) => a.id === id)).filter(Boolean).map((a) => (
+              <AwardBadge key={a.id} award={a} lang={lang} />
+            ))}
+          </p>
+        )}
         {link && (
           <p>
             <TLink className="link" href={pageHref(lang, "about")}>{t.cta.story} <Arrow /></TLink>
@@ -250,9 +283,11 @@ export function GallerySection({ lang, showTitle = true }) {
     <section className="gallery" aria-labelledby={showTitle ? "gallery-title" : undefined} aria-label={showTitle ? undefined : t.gallery.region}>
       <div className="gallery__head wrap">
         {showTitle && <h2 id="gallery-title" className="h2">{t.gallery.title}</h2>}
-        <a className="link" href={site.socials.instagram} target="_blank" rel="noopener">
-          {t.cta.instagram} {site.socials.instagramHandle} <Arrow />
-        </a>
+        {site.socials.instagram && (
+          <a className="link" href={site.socials.instagram} target="_blank" rel="noopener">
+            {t.cta.instagram} {site.socials.instagramHandle} <Arrow />
+          </a>
+        )}
       </div>
       <Carousel lang={lang} />
     </section>
@@ -304,23 +339,39 @@ export function Team({ lang, limit, showTitle = true }) {
   );
 }
 
-/* ---------- Reviews (samples, clearly marked) ---------- */
+/* ---------- Reviews: two rows drifting in opposite directions ---------- */
 export function Reviews({ lang }) {
   const t = copy(lang).reviews;
+  const half = Math.ceil(site.reviews.length / 2);
+  const rows = [site.reviews.slice(0, half), site.reviews.slice(half)].filter((r) => r.length);
+  const card = (r, i, dupe) => (
+    <li key={`${dupe}-${i}`} className="rcard" aria-hidden={dupe || undefined}>
+      <p className="rcard__stars" aria-label={dupe ? undefined : t.stars}>★★★★★</p>
+      <blockquote><p>{tx(r.text, lang)}</p></blockquote>
+      <div className="rcard__by">
+        <Avatar name={r.by} />
+        <p><span className="rcard__name">{r.by}</span>{r.service && <span className="rcard__service">{tx(r.service, lang)}</span>}</p>
+      </div>
+    </li>
+  );
   return (
-    <section className="reviews wrap" aria-labelledby="reviews-title">
-      <h2 id="reviews-title" className="h2">{t.title}</h2>
-      <ul role="list" className="reviews__list">
-        {site.reviews.map((r, i) => (
-          <li key={i}>
-            <p className="reviews__sample">{t.sample}</p>
-            <blockquote>
-              <p>{tx(r.text, lang)}</p>
-            </blockquote>
-            <p className="reviews__by">{r.by}</p>
-          </li>
+    <section className="reviews" aria-labelledby="reviews-title">
+      <div className="reviews__head wrap">
+        <h2 id="reviews-title" className="h2">{t.title}</h2>
+        <p className="reviews__score">{tx(site.rating, lang)}</p>
+        {t.sample && <p className="reviews__sample">{t.sample}</p>}
+      </div>
+      <div className="reviews__rows">
+        {rows.map((row, k) => (
+          <div key={k} className="reviews__row" data-dir={k % 2 ? "right" : "left"} style={{ "--dur": `${row.length * 9}s` }}>
+            {/* The copy makes the loop seamless; assistive tech reads each review once. */}
+            <ul role="list" className="reviews__track">
+              {row.map((r, i) => card(r, i, false))}
+              {row.map((r, i) => card(r, i, true))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
@@ -436,13 +487,36 @@ export function Visit({ lang, showTitle = true }) {
 /* ---------- Closing call to action ---------- */
 export function Closing({ lang }) {
   const t = copy(lang);
+  const c = t.closing;
   return (
-    <section className="closing wrap" aria-label={t.cta.book}>
-      <p className="closing__line">{t.hero.sub}</p>
-      <p className="closing__actions">
-        <a className="btn btn--primary" href={waLink(lang)} target="_blank" rel="noopener">{t.cta.book}</a>
-        <a className="link" href={telLink()}>{t.cta.orCall} {site.contact.phoneDisplay}</a>
-      </p>
+    <section className="closing wrap" aria-labelledby="closing-title">
+      <div className="closing__card">
+        <div className="closing__bg" aria-hidden="true">
+          <div data-drift="0.06" className="closing__drift">
+            <Photo name={site.media.visit} alt="" sizes="(min-width: 1280px) 1280px, 100vw" />
+          </div>
+        </div>
+        <div className="closing__body">
+          <h2 id="closing-title" className="closing__title">{c.title}</h2>
+          <p className="closing__line">{t.hero.sub}</p>
+          <div className="closing__actions">
+            <a className="btn btn--paper closing__wa" href={waLink(lang)} target="_blank" rel="noopener">
+              <WaIcon /> {t.cta.book} <Arrow />
+            </a>
+          </div>
+          <div className="closing__meta">
+            <HeroRating text={tx(site.rating, lang)} names={site.reviews.map((r) => r.by)} />
+          </div>
+        </div>
+        <div className="closing__steps">
+          <p className="closing__steps-title">{c.stepsTitle}</p>
+          <ol>
+            {c.steps.map((s, i) => (
+              <li key={i}><span className="closing__num">{String(i + 1).padStart(2, "0")}</span>{s}</li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

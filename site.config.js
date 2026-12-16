@@ -9,7 +9,7 @@ const site = {
     name: "Maison Aria Hair Studio",
     short: "Maison Aria",
     area: "Petaling Jaya",
-    est: "20__", // year founded (placeholder)
+    est: "2019", // year founded (fictional, demo)
     url: "https://example.com", // live domain, no trailing slash
     // Transparent logo: "dark" ink for paper, "light" ink for green. w/h are the file's pixel size.
     logo: { dark: "/media/logo-gold.webp", light: "/media/logo-light.webp", w: 707, h: 363 },
@@ -22,21 +22,23 @@ const site = {
     phone: "+60125775020",
     phoneDisplay: "012-577 5020",
     email: "hello@example.com",
-    street: "Unit X-XX, Jalan Placeholder",
-    locality: "Seksyen XX, Petaling Jaya",
-    postcode: "46000",
+    street: "8-1, Jalan Seri Aria 2",
+    locality: "SS 2, Petaling Jaya",
+    postcode: "47300",
     region: "Selangor",
     country: "MY",
-    mapsUrl: "https://maps.google.com/?q=Petaling+Jaya",
+    // Demo: fictional street, so the pin centres on the SS 2 area, not a real shopfront.
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=SS+2,+Petaling+Jaya,+Selangor",
     mapEmbed: null, // Google Maps "Embed a map" src URL, or null
-    geo: { lat: 3.1073, lng: 101.6067 },
+    geo: { lat: 3.1180, lng: 101.6210 },
   },
 
   socials: {
-    instagram: "https://instagram.com/",
-    instagramHandle: "@yoursalon",
-    facebook: "https://facebook.com/",
-    tiktok: "https://tiktok.com/",
+    // null hides the link. Demo salon has no real accounts; fill with the client's.
+    instagram: null,
+    instagramHandle: null,
+    facebook: null,
+    tiktok: null,
   },
 
   timezone: "Asia/Kuala_Lumpur",
@@ -50,8 +52,52 @@ const site = {
     sun: ["10:00", "18:00"],
   },
 
-  // Never put a real-looking number here until the client gives you theirs.
-  rating: { en: "★ 5.0 · your Google rating here", ms: "★ 5.0 · penilaian Google anda di sini" },
+  // Demo figure for a fictional salon. Use the client's real rating at launch.
+  rating: { en: "★ 4.9 · 120+ Google reviews", ms: "★ 4.9 · 120+ ulasan Google" },
+
+  // Products strip at the foot of the hero. Invented names for the demo; set `logo`
+  // to a transparent PNG/SVG path to show an image instead of the text wordmark.
+  // style: "serif" | "caps" | "script" | "mono" picks the text treatment.
+  brands: [
+    { name: "Velmora", style: "serif" },
+    { name: "KAYURI", style: "caps" },
+    { name: "Aurelle", style: "script" },
+    { name: "SENVARA", style: "caps" },
+    { name: "Noctia Botanics", style: "serif" },
+    { name: "elarin", style: "mono" },
+  ],
+
+  // Demo awards and certificates. Every issuer is invented (the product names
+  // match `brands`). Never list a real award body unless the client actually won it.
+  // kind: "award" adds a ribbon; "cert" is a plain certificate.
+  awards: [
+    {
+      id: "aurum", kind: "award", year: "2024", issuer: "The Aurum Shears Awards",
+      title: { en: "Small Studio of the Year, Selangor", ms: "Studio Kecil Terbaik, Selangor" },
+      short: { en: "Small Studio of the Year", ms: "Studio Kecil Terbaik" },
+      to: "Maison Aria Hair Studio", signedBy: "Evelyn Hart", signedRole: { en: "Chair of judges", ms: "Ketua juri" },
+      ring: "AURUM SHEARS · STUDIO OF THE YEAR · ", no: "AS-24-0117",
+    },
+    {
+      id: "velmora", kind: "cert", year: "2023", issuer: "Velmora Professional",
+      title: { en: "Certified Colour Studio", ms: "Studio Warna Bertauliah" },
+      to: "Maison Aria Hair Studio", signedBy: "Julien Moreau", signedRole: { en: "Head of education", ms: "Ketua pendidikan" },
+      ring: "VELMORA · CERTIFIED COLOUR STUDIO · ", no: "VP-CS-2309",
+    },
+    {
+      id: "aurelle", kind: "award", year: "2022", issuer: "Aurelle Academy",
+      title: { en: "Balayage Masterclass, Gold Distinction", ms: "Kelas Induk Balayage, Kepujian Emas" },
+      to: "Mei Tan", signedBy: "Clara Voss", signedRole: { en: "Academy director", ms: "Pengarah akademi" },
+      ring: "AURELLE ACADEMY · GOLD DISTINCTION · ", no: "AA-BM-0412",
+    },
+    {
+      id: "kayuri", kind: "cert", year: "2024", issuer: "KAYURI Institute",
+      title: { en: "Advanced Scalp Care Specialist", ms: "Pakar Penjagaan Kulit Kepala Lanjutan" },
+      to: "Hannah Ooi", signedBy: "Rina Sato", signedRole: { en: "Lead trichologist", ms: "Ketua trikologi" },
+      ring: "KAYURI INSTITUTE · SCALP CARE · ", no: "KI-SC-2488",
+    },
+  ],
+  storyAwards: ["aurum", "velmora"],
 
   splash: true, // once per browser session
 
@@ -115,7 +161,7 @@ const site = {
       id: "colour",
       name: { en: "Colour and balayage", ms: "Warna dan balayage" },
       desc: { en: "Root colour to full balayage, priced by length", ms: "Warna akar hingga balayage penuh, ikut panjang rambut" },
-      prices: { stylist: "from RM 280", senior: "from RM 350", director: "from RM 480" },
+      prices: { stylist: { en: "from RM 280", ms: "dari RM 280" }, senior: { en: "from RM 350", ms: "dari RM 350" }, director: { en: "from RM 480", ms: "dari RM 480" } },
       image: "colour-foil",
       about: {
         en: ["Colour covers everything from a root touch-up to a full balayage. Balayage is painted on by hand rather than set in foils, so the regrowth line stays soft and the colour can go longer between appointments.", "Every colour booking starts with a strand test. Prices start from the figure shown and rise with hair length and how much lightening your hair needs. You will have the final price before any colour goes on."],
@@ -139,7 +185,7 @@ const site = {
       id: "bridal",
       name: { en: "Bridal and event styling", ms: "Gaya pengantin dan majlis" },
       desc: { en: "Trial session plus styling on the day", ms: "Sesi percubaan dan gaya pada hari majlis" },
-      prices: { stylist: "from RM 250", senior: "from RM 320", director: "from RM 450" },
+      prices: { stylist: { en: "from RM 250", ms: "dari RM 250" }, senior: { en: "from RM 320", ms: "dari RM 320" }, director: { en: "from RM 450", ms: "dari RM 450" } },
       image: "bridal",
       about: {
         en: ["Bridal styling has two parts: a trial session where we try the look with your veil or accessories, and styling on the day itself. The trial is the time to change your mind.", "The same service covers engagements, solemnisations, receptions and other events. Book early for weekend dates, and send a photo of your outfit when you message us."],
@@ -151,7 +197,7 @@ const site = {
       id: "extensions",
       name: { en: "Hair extensions consultation", ms: "Konsultasi sambungan rambut" },
       desc: { en: "Colour match, method and a written quote", ms: "Padanan warna, kaedah dan sebut harga bertulis" },
-      prices: { stylist: null, senior: "Free", director: "Free" },
+      prices: { stylist: null, senior: { en: "Free", ms: "Percuma" }, director: { en: "Free", ms: "Percuma" } },
       image: "extensions",
       about: {
         en: ["An extensions consultation is free with a senior stylist or director. We match colour and texture, talk through which method suits your hair and routine, and give you a written quote.", "There is no obligation to go ahead. The consultation means you know the cost and the upkeep before you decide."],
@@ -164,10 +210,10 @@ const site = {
   featureService: "colour",
 
   team: [
-    { name: "Name Surname", role: { en: "Creative Director", ms: "Pengarah Kreatif" }, image: "team-2" },
-    { name: "Name Surname", role: { en: "Senior Stylist", ms: "Penata Kanan" }, image: "team-1" },
-    { name: "Name Surname", role: { en: "Stylist", ms: "Penata" }, image: "team-3" },
-    { name: "Name Surname", role: { en: "Colour Specialist", ms: "Pakar Warna" }, image: "team-4" },
+    { name: "Aria Lim", role: { en: "Creative Director", ms: "Pengarah Kreatif" }, image: "team-2" },
+    { name: "Hannah Ooi", role: { en: "Senior Stylist", ms: "Penata Kanan" }, image: "team-1" },
+    { name: "Daniel Rizal", role: { en: "Stylist", ms: "Penata" }, image: "team-3" },
+    { name: "Mei Tan", role: { en: "Colour Specialist", ms: "Pakar Warna" }, image: "team-4" },
   ],
 
   gallery: [
@@ -218,10 +264,21 @@ const site = {
     },
   ],
 
+  // Demo reviews for a fictional salon. Swap for real Google reviews, with permission, at launch.
+  // Shown in two drifting rows; `by` also feeds the hero avatar stack.
   reviews: [
-    { text: { en: "Paste a real Google review here, with the client's permission. Short and specific works best.", ms: "Tampal ulasan Google sebenar di sini, dengan izin pelanggan. Pendek dan khusus paling baik." }, by: "Client name" },
-    { text: { en: "Say what they had done and how it felt afterwards. Real words beat polished ones.", ms: "Nyatakan apa yang dibuat dan rasanya selepas itu. Kata-kata sebenar lebih baik." }, by: "Client name" },
-    { text: { en: "Three real reviews beat ten generic ones.", ms: "Tiga ulasan sebenar lebih baik daripada sepuluh yang umum." }, by: "Client name" },
+    { text: { en: "Mei fixed a box-dye mess I'd been hiding for a year. She told me the price before starting, and it held for three months.", ms: "Mei betulkan warna kotak yang saya sorokkan setahun. Dia beritahu harga sebelum mula, dan warnanya tahan tiga bulan." }, by: "Shalini R.", service: { en: "Colour", ms: "Warna" } },
+    { text: { en: "First salon where nobody rushed me. Aria spent ten minutes asking how I style it at home before touching the scissors.", ms: "Salon pertama yang tiada siapa menggesa saya. Aria luangkan sepuluh minit bertanya cara saya gayakan di rumah sebelum mula menggunting." }, by: "Nurul A.", service: { en: "Women's cut", ms: "Gunting wanita" } },
+    { text: { en: "Daniel does a clean fade and remembers how I like it. Easy to book on WhatsApp after work.", ms: "Daniel buat fade yang kemas dan ingat cara saya suka. Senang tempah di WhatsApp selepas kerja." }, by: "Jason K.", service: { en: "Men's cut", ms: "Gunting lelaki" } },
+    { text: { en: "My balayage grew out so softly I went four months between visits. Hannah explained every step.", ms: "Balayage saya tumbuh dengan lembut sampai empat bulan baru datang semula. Hannah terangkan setiap langkah." }, by: "Priya M.", service: { en: "Balayage", ms: "Balayage" } },
+    { text: { en: "Booked the scalp detox on a whim. Itchiness gone within a week, and the massage alone was worth it.", ms: "Tempah detoks kulit kepala secara spontan. Gatal hilang dalam seminggu, dan urutannya sahaja sudah berbaloi." }, by: "Farah Z.", service: { en: "Scalp treatment", ms: "Rawatan kulit kepala" } },
+    { text: { en: "Aria did my hair for the nikah and the sanding. Trial session took the stress out completely.", ms: "Aria gayakan rambut saya untuk akad nikah dan sanding. Sesi percubaan buat saya langsung tak risau." }, by: "Aisyah H.", service: { en: "Bridal styling", ms: "Gaya pengantin" } },
+    { text: { en: "Told them I wanted platinum. Mei said my hair couldn't take it yet and planned it over two visits. Glad she did.", ms: "Saya minta platinum. Mei kata rambut saya belum sedia dan rancang dalam dua lawatan. Nasib baik dia buat begitu." }, by: "Grace L.", service: { en: "Colour", ms: "Warna" } },
+    { text: { en: "Quiet, no hard sell, price on WhatsApp before I even walked in.", ms: "Tenang, tiada paksaan jual, harga diberi di WhatsApp sebelum saya sampai." }, by: "Kevin T.", service: { en: "Men's cut", ms: "Gunting lelaki" } },
+    { text: { en: "Brought my mum for her grey coverage. She now refuses to go anywhere else.", ms: "Bawa mak saya untuk tutup uban. Sekarang dia tak mahu pergi tempat lain." }, by: "Siti N.", service: { en: "Colour", ms: "Warna" } },
+    { text: { en: "Got a written quote for extensions and no pressure to commit. Came back a month later and did it.", ms: "Dapat sebut harga bertulis untuk sambungan rambut tanpa paksaan. Datang semula sebulan kemudian dan buat." }, by: "Melissa C.", service: { en: "Extensions consult", ms: "Konsultasi sambungan" } },
+    { text: { en: "Hannah cut my curls dry, one by one. First time a cut has actually worked with them.", ms: "Hannah gunting rambut kerinting saya semasa kering, satu demi satu. Kali pertama guntingan betul-betul sesuai." }, by: "Divya S.", service: { en: "Women's cut", ms: "Gunting wanita" } },
+    { text: { en: "Parking in SS 2 is easy on weekday mornings, and they always run on time.", ms: "Parkir di SS 2 mudah pada pagi hari bekerja, dan mereka sentiasa tepat masa." }, by: "Hafiz R.", service: { en: "Men's cut", ms: "Gunting lelaki" } },
   ],
 
   /* ---------- Copy ---------- */
@@ -232,16 +289,17 @@ const site = {
       hero: {
         title: "Unhurried hair, done properly.",
         sub: "Cuts, colour and care in Petaling Jaya. Message us on WhatsApp and we'll find you a slot.",
+        brands: "Products we work with",
       },
       shortcuts: {
         services: "Cuts, colour, treatments and bridal",
-        team: "Four stylists, three levels",
+        team: "Meet our four stylists",
         gallery: "Recent work from the chair",
       },
       story: {
         title: "A small studio that takes its time.",
-        p1: "Replace this with the salon's own story: who opened it, when, and why. Two or three plain sentences.",
-        p2: "Then say what clients come back for. Skip awards and claims you can't show.",
+        p1: "Aria Lim opened the studio in SS 2 in 2019, after twelve years cutting hair in busy KL salons where every appointment ran to the clock. She wanted a room where even a trim starts with a proper conversation.",
+        p2: "Clients come back for the same things: a price before the scissors come out, colour that grows out softly, and stylists who say so when a look would hurt their hair.",
         since: "Open since",
       },
       values: [
@@ -268,7 +326,9 @@ const site = {
       details: { title: "Services in detail", lead: "What each service includes, who it suits, and what it costs at each stylist level.", suits: "Good for", book: "Book this" },
       faq: { title: "Common questions", more: "More questions" },
       hoursText: { range: "{a} to {b}", join: "{from} to {to}", closed: "Closed on {days}." },
-      reviews: { title: "What clients say", sample: "Sample review, replace with a real one" },
+      reviews: { title: "What clients say", sample: "", stars: "5 out of 5 stars" },
+      awards: { eyebrow: "Recognition", title: "Recognised for the craft", lead: "Awards and certifications the studio and its stylists have earned.", award: "Award", cert: "Certificate", to: "Awarded to", no: "No." },
+      closing: { eyebrow: "Plan your visit", title: "Your chair is waiting.", steps: ["Message us on WhatsApp", "Pick a slot that suits you", "Price confirmed before we start"], stepsTitle: "Booking takes a minute" },
       visit: {
         title: "Visit the studio",
         address: "Address",
@@ -282,7 +342,6 @@ const site = {
       },
       days: { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" },
       footer: {
-        privacy: "No cookies or trackers. Bookings happen in WhatsApp, so this site collects no personal data.",
         sample: "Sample website by Iunami. Not a real business.",
         visit: "Visit",
         hours: "Hours",
@@ -310,16 +369,17 @@ const site = {
       hero: {
         title: "Rambut dijaga rapi, tanpa tergesa-gesa.",
         sub: "Gunting, warna dan rawatan di Petaling Jaya. Hantar mesej WhatsApp dan kami carikan slot untuk anda.",
+        brands: "Produk yang kami guna",
       },
       shortcuts: {
         services: "Gunting, warna, rawatan dan pengantin",
-        team: "Empat penata, tiga tahap",
+        team: "Kenali empat penata kami",
         gallery: "Hasil kerja terkini",
       },
       story: {
         title: "Studio kecil yang tidak tergesa-gesa.",
-        p1: "Gantikan dengan kisah salon sendiri: siapa yang membukanya, bila, dan kenapa. Dua atau tiga ayat mudah.",
-        p2: "Kemudian nyatakan sebab pelanggan datang semula. Elakkan anugerah dan dakwaan yang tidak dapat dibuktikan.",
+        p1: "Aria Lim membuka studio ini di SS 2 pada 2019, selepas dua belas tahun menggunting rambut di salon sibuk di KL yang setiap temu janjinya mengejar masa. Dia mahukan ruang di mana trim pun bermula dengan perbualan yang sebenar.",
+        p2: "Pelanggan datang semula atas sebab yang sama: harga diberitahu sebelum gunting diangkat, warna yang tumbuh dengan lembut, dan penata yang berterus terang jika sesuatu gaya akan merosakkan rambut.",
         since: "Dibuka sejak",
       },
       values: [
@@ -346,7 +406,9 @@ const site = {
       details: { title: "Servis secara terperinci", lead: "Apa yang termasuk dalam setiap servis, siapa yang sesuai, dan harganya mengikut tahap penata.", suits: "Sesuai untuk", book: "Tempah servis ini" },
       faq: { title: "Soalan lazim", more: "Soalan lain" },
       hoursText: { range: "{a} hingga {b}", join: "{from} hingga {to}", closed: "Tutup pada hari {days}." },
-      reviews: { title: "Kata pelanggan", sample: "Ulasan contoh, gantikan dengan yang sebenar" },
+      reviews: { title: "Kata pelanggan", sample: "", stars: "5 daripada 5 bintang" },
+      awards: { eyebrow: "Pengiktirafan", title: "Diiktiraf atas kemahiran", lead: "Anugerah dan pensijilan yang diraih oleh studio dan para penata kami.", award: "Anugerah", cert: "Sijil", to: "Dianugerahkan kepada", no: "No." },
+      closing: { eyebrow: "Rancang lawatan anda", title: "Kerusi anda sedia menanti.", steps: ["Hantar mesej di WhatsApp", "Pilih slot yang sesuai", "Harga disahkan sebelum kami mula"], stepsTitle: "Tempahan cuma seminit" },
       visit: {
         title: "Lawati studio",
         address: "Alamat",
@@ -360,7 +422,6 @@ const site = {
       },
       days: { mon: "Isnin", tue: "Selasa", wed: "Rabu", thu: "Khamis", fri: "Jumaat", sat: "Sabtu", sun: "Ahad" },
       footer: {
-        privacy: "Tiada kuki atau penjejak. Tempahan dibuat di WhatsApp, jadi laman ini tidak mengumpul data peribadi.",
         sample: "Laman web contoh oleh Iunami. Bukan perniagaan sebenar.",
         visit: "Lawati",
         hours: "Waktu operasi",

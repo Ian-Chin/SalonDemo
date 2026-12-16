@@ -123,7 +123,7 @@ export function SitemapView({ lang }) {
             <li><a className="smap__link" href={waLink(lang)} target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a className="smap__link" href={telLink()}>{c.phoneDisplay}</a></li>
             <li><a className="smap__link" href={c.mapsUrl} target="_blank" rel="noopener">{t.cta.directions}</a></li>
-            <li><a className="smap__link" href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a></li>
+            {site.socials.instagram && <li><a className="smap__link" href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a></li>}
           </ul>
           <h2 className="smap__h smap__h--gap">{t.sitemap.other}</h2>
           <ul role="list" className="smap__list">

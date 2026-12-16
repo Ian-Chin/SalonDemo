@@ -6,6 +6,8 @@ export default function Footer({ lang }) {
   const t = copy(lang);
   const f = t.footer;
   const c = site.contact;
+  const s = site.socials;
+  const socials = [["Instagram", s.instagram], ["Facebook", s.facebook], ["TikTok", s.tiktok]].filter(([, url]) => url);
   const hours = hoursText(lang).split(/(?<=\.)\s+/);
   return (
     <footer className="ftr">
@@ -46,18 +48,20 @@ export default function Footer({ lang }) {
               ))}
             </ul>
           </nav>
-          <div className="ftr__col">
-            <h2 className="ftr__h">{f.follow}</h2>
-            <ul role="list">
-              <li><a className="ftr__link" href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a></li>
-              <li><a className="ftr__link" href={site.socials.facebook} target="_blank" rel="noopener">Facebook</a></li>
-              <li><a className="ftr__link" href={site.socials.tiktok} target="_blank" rel="noopener">TikTok</a></li>
-            </ul>
-          </div>
+          {socials.length > 0 && (
+            <div className="ftr__col">
+              <h2 className="ftr__h">{f.follow}</h2>
+              <ul role="list">
+                {socials.map(([label, url]) => (
+                  <li key={label}><a className="ftr__link" href={url} target="_blank" rel="noopener">{label}</a></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         <div className="ftr__base">
-          <p className="ftr__privacy">{f.privacy}</p>
+          {f.privacy && <p className="ftr__privacy">{f.privacy}</p>}
           <LangSwitch lang={lang} label={f.language} />
         </div>
       </div>

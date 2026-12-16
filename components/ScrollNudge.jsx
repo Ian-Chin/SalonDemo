@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site, waLink } from "@/lib/site";
+import { waLink } from "@/lib/site";
 
 const UI = {
   en: { eyebrow: "Plan your visit", title: "Ready for a fresh look?", body: "Message us on WhatsApp and we'll find you a slot.", book: "Book on WhatsApp", close: "Dismiss" },
@@ -13,6 +13,16 @@ const KEY = "nudgeSeen";
 export default function ScrollNudge({ lang = "en" }) {
   const t = UI[lang] || UI.en;
   const [show, setShow] = useState(false);
+  const [atFooter, setAtFooter] = useState(false);
+
+  // Step aside while the footer is on screen so it never covers footer text.
+  useEffect(() => {
+    const ftr = document.querySelector("footer");
+    if (!ftr || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setAtFooter(e.isIntersecting));
+    io.observe(ftr);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     try { if (sessionStorage.getItem(KEY)) return; } catch {}
@@ -34,13 +44,13 @@ export default function ScrollNudge({ lang = "en" }) {
   }, []);
 
   const dismiss = () => setShow(false);
+  const visible = show && !atFooter;
 
   return (
-    <aside className="nudge" data-show={show || undefined} aria-hidden={!show} inert={!show} aria-label={t.eyebrow}>
+    <aside className="nudge" data-show={visible || undefined} aria-hidden={!visible} inert={!visible} aria-label={t.eyebrow}>
       <button type="button" className="nudge__close" onClick={dismiss} aria-label={t.close}>
         <span className="menu__x" aria-hidden="true" />
       </button>
-      <p className="nudge__eyebrow">{t.eyebrow} · {site.brand.area}</p>
       <p className="nudge__title">{t.title}</p>
       <p className="nudge__body">{t.body}</p>
       <a className="btn btn--primary btn--sm nudge__btn" href={waLink(lang)} target="_blank" rel="noopener" onClick={dismiss}>{t.book}</a>

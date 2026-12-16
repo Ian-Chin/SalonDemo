@@ -15,7 +15,7 @@ import { useEffect } from "react";
 const RISE = [
   ".phead__title", ".phead__sub", "main h2:not(.sr)", "main .h2", ".short", ".story__text > *",
   ".feature__text > *", ".step", ".detail__text > *", ".qa", ".person", ".values > *",
-  ".reviews blockquote", ".closing__line", ".closing__actions", ".prices__head > *",
+  ".reviews__head > *", ".closing__line", ".closing__actions", ".prices__head > *",
   ".ptable tbody tr", ".visit__info > *", ".carousel__bar", ".ftr__line",
 ].join(",");
 
